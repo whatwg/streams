@@ -214,6 +214,13 @@ function ReadableStreamPipeTo(source, dest, preventClose, preventAbort, preventC
             reader,
             {
               chunkSteps: chunk => {
+                // A read can still be in progress when the shutdown releases the reader: [[PullSteps]] dequeues the
+                // chunk, then calls pull(), which may make dest stop being writable. The shutdown does not wait for
+                // writes then, and may already have released the writer, so the chunk cannot be written.
+                if (dest._state !== 'writable' || WritableStreamCloseQueuedOrInFlight(dest) === true) {
+                  resolveRead(true);
+                  return;
+                }
                 currentWrite = transformPromiseWith(
                   WritableStreamDefaultWriterWrite(writer, chunk), undefined, rethrowAssertionErrorRejection
                 );
