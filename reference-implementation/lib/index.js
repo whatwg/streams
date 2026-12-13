@@ -1,6 +1,6 @@
 'use strict';
-// This file is used as the entry point for browserifying the reference implementation to allow it
-// to run inside the wpt-runner "browser like" context.
+// This file is used as the entry point for loading the reference implementation
+// inside the wpt-runner "browser like" context.
 
 window.gc = gc;
 
