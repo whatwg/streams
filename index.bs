@@ -8048,7 +8048,7 @@ While doing so, it illustrates how you can use JavaScript classes to create reus
 sink and underlying source abstractions.
 
 <xmp highlight="js">
-function streamifyWebSocket(url, protocol) {
+function streamifyWebSocket(url, protocols) {
   const ws = new WebSocket(url, protocols);
   ws.binaryType = "arraybuffer";
 
