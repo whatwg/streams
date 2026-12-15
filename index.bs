@@ -8300,8 +8300,8 @@ function promiseToReadable(promiseForReadable) {
 Here, we pipe the data to the [=writable side=] and return the [=readable side=]. If the pipe
 errors, we [=abort a writable stream|abort=] the writable side, which automatically propagates the
 error to the returned readable side. If the writable side had already been errored by
-{{ReadableStream/pipeTo()}}, then the {{WritableStream/abort()}} call will return a rejection, which
-we can safely ignore.
+{{ReadableStream/pipeTo()}}, then {{WritableStream/abort()}} returns a promise fulfilled with
+undefined.
 
 A more complex extension of this is concatenating multiple readable streams into one:
 
