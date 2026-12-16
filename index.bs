@@ -6900,15 +6900,15 @@ to grow organically as needed.
 <h4 id="other-specs-rs-create">Creation and manipulation</h4>
 
 <div algorithm="set up a ReadableStream">
- To <dfn export for="ReadableStream">set up</dfn> a newly-[=new|created-via-Web IDL=]
- {{ReadableStream}} object |stream|, given an optional algorithm <dfn export for="ReadableStream/set
- up"><var>pullAlgorithm</var></dfn>, an optional algorithm <dfn export for="ReadableStream/set
- up"><var>cancelAlgorithm</var></dfn>, an optional number <dfn export for="ReadableStream/set
- up"><var>highWaterMark</var></dfn> (default 1), and an optional algorithm <dfn export
- for="ReadableStream/set up"><var>sizeAlgorithm</var></dfn>, perform the following steps. If
- given, |pullAlgorithm| and |cancelAlgorithm| may return a promise. If given, |sizeAlgorithm| must
- be an algorithm accepting [=chunk=] objects and returning a number; and if given, |highWaterMark|
- must be a non-negative, non-NaN number.
+ To <dfn export for="ReadableStream">set up</dfn> |stream| (a newly-[=new|created-via-Web IDL=]
+ {{ReadableStream}} object), given an optional <dfn export for="ReadableStream/set
+ up"><var>pullAlgorithm</var></dfn> (an algorithm), an optional <dfn export for="ReadableStream/set
+ up"><var>cancelAlgorithm</var></dfn> (an algorithm), <dfn export for="ReadableStream/set
+ up"><var>highWaterMark</var></dfn> (a number) with default 1, and an optional <dfn export
+ for="ReadableStream/set up"><var>sizeAlgorithm</var></dfn> (an algorithm), perform the following
+ steps. If given, |pullAlgorithm| and |cancelAlgorithm| may return a promise. If given,
+ |sizeAlgorithm| must be an algorithm accepting [=chunk=] objects and returning a number; and if
+ given, |highWaterMark| must be a non-negative, non-NaN number.
 
  1. Let |startAlgorithm| be an algorithm that returns undefined.
  1. Let |pullAlgorithmWrapper| be an algorithm that runs these steps:
@@ -6930,14 +6930,14 @@ to grow organically as needed.
 </div>
 
 <div algorithm="set up a byte-source ReadableStream">
- To <dfn export for="ReadableStream">set up with byte reading support</dfn> a
- newly-[=new|created-via-Web IDL=] {{ReadableStream}} object |stream|, given an optional algorithm
- <dfn export for="ReadableStream/set up with byte reading support"><var>pullAlgorithm</var></dfn>,
- an optional algorithm <dfn export for="ReadableStream/set up with byte reading
- support"><var>cancelAlgorithm</var></dfn>, and an optional number <dfn export
- for="ReadableStream/set up with byte reading support"><var>highWaterMark</var></dfn> (default 0),
- perform the following steps. If given, |pullAlgorithm| and |cancelAlgorithm| may return a promise.
- If given, |highWaterMark| must be a non-negative, non-NaN number.
+ To <dfn export for="ReadableStream">set up with byte reading support</dfn> |stream| (a
+ newly-[=new|created-via-Web IDL=] {{ReadableStream}} object), given an optional
+ <dfn export for="ReadableStream/set up with byte reading support"><var>pullAlgorithm</var></dfn>
+ (an algorithm), an optional <dfn export for="ReadableStream/set up with byte reading
+ support"><var>cancelAlgorithm</var></dfn> (an algorithm), and <dfn export
+ for="ReadableStream/set up with byte reading support"><var>highWaterMark</var></dfn> (a number)
+ with default 0, perform the following steps. If given, |pullAlgorithm| and |cancelAlgorithm| may
+ return a promise. If given, |highWaterMark| must be a non-negative, non-NaN number.
 
  1. Let |startAlgorithm| be an algorithm that returns undefined.
  1. Let |pullAlgorithmWrapper| be an algorithm that runs these steps:
@@ -6969,7 +6969,7 @@ their constructor steps.
 
 <div algorithm="create a ReadableStream from an async sequence">
  To <dfn export lt="create from async sequence|create from an async sequence" for="ReadableStream">create</dfn>
- a {{ReadableStream}} from an [=async sequence=] |sequence|:
+ a {{ReadableStream}} from |sequence| (an [=async sequence=]):
 
  1. Return ? [$ReadableStreamFromIterable$](|sequence|).
 </div>
@@ -6981,8 +6981,8 @@ The following algorithms must only be used on {{ReadableStream}} instances initi
 e.g., on web-developer-created instances):
 
 <div algorithm>
- A {{ReadableStream}} |stream|'s <dfn export for="ReadableStream">desired size to fill up to the
- high water mark</dfn> is the result of running the following steps:
+ The <dfn export for="ReadableStream">desired size to fill up to the high water mark</dfn> of
+ |stream| (a {{ReadableStream}}) is the result of running the following steps:
 
  1. If |stream| is not [=ReadableStream/readable=], then return 0.
  1. If |stream|.[=ReadableStream/[[controller]]=] [=implements=] {{ReadableByteStreamController}},
@@ -6997,7 +6997,7 @@ more data">needs more data</dfn> if its [=ReadableStream/desired size to fill up
 mark=] is greater than zero.
 
 <div algorithm>
- To <dfn export for="ReadableStream">close</dfn> a {{ReadableStream}} |stream|:
+ To <dfn export for="ReadableStream">close</dfn> |stream| (a {{ReadableStream}}):
 
  1. If |stream|.[=ReadableStream/[[controller]]=] [=implements=] {{ReadableByteStreamController}},
   1. Perform !
@@ -7009,8 +7009,8 @@ mark=] is greater than zero.
 </div>
 
 <div algorithm>
- To <dfn export for="ReadableStream">error</dfn> a {{ReadableStream}} |stream| given a JavaScript
- value |e|:
+ To <dfn export for="ReadableStream">error</dfn> |stream| (a {{ReadableStream}}) given |e| (a
+ JavaScript value):
 
  1. If |stream|.[=ReadableStream/[[controller]]=] [=implements=] {{ReadableByteStreamController}},
     then perform ! [$ReadableByteStreamControllerError$](|stream|.[=ReadableStream/[[controller]]=],
@@ -7020,8 +7020,8 @@ mark=] is greater than zero.
 </div>
 
 <div algorithm>
- To <dfn export for="ReadableStream">enqueue</dfn> the JavaScript value |chunk| into a
- {{ReadableStream}} |stream|:
+ To <dfn export for="ReadableStream">enqueue</dfn> |chunk| (a JavaScript value) into |stream| (a
+ {{ReadableStream}}):
 
  1. If |stream|.[=ReadableStream/[[controller]]=] [=implements=]
     {{ReadableStreamDefaultController}},
@@ -7051,8 +7051,8 @@ The following algorithms must only be used on {{ReadableStream}} instances initi
 [=ReadableStream/set up with byte reading support=] algorithm:
 
 <div algorithm>
- The <dfn export for="ReadableStream">current BYOB request view</dfn> for a
- {{ReadableStream}} |stream| is either an {{ArrayBufferView}} or null, determined by the following
+ The <dfn export for="ReadableStream">current BYOB request view</dfn> for |stream| (a
+ {{ReadableStream}}) is either an {{ArrayBufferView}} or null, determined by the following
  steps:
 
  1. Assert: |stream|.[=ReadableStream/[[controller]]=] [=implements=]
@@ -7086,8 +7086,8 @@ the [=byte sequence=], instead of aggressively [=ReadableStream/enqueueing=] the
 this algorithm might want to use the number of remaining bytes as a [=backpressure=] signal.
 
 <div algorithm>
- To <dfn export for="ReadableStream">pull from bytes</dfn> with a [=byte sequence=] |bytes| into a
- {{ReadableStream}} |stream|:
+ To <dfn export for="ReadableStream">pull from bytes</dfn> given |bytes| (a [=byte sequence=]) into
+ |stream| (a {{ReadableStream}}):
 
  1. Assert: |stream|.[=ReadableStream/[[controller]]=] [=implements=]
     {{ReadableByteStreamController}}.
@@ -7121,17 +7121,17 @@ are created by web developers. They can all fail in various operation-specific w
 failures should be handled by the calling specification.
 
 <div algorithm>
- <p>To <dfn export for="ReadableStream" lt="get a reader|getting a reader">get a reader</dfn> for a
- {{ReadableStream}} |stream|, return ? [$AcquireReadableStreamDefaultReader$](|stream|). The result
- will be a {{ReadableStreamDefaultReader}}.
+ <p>To <dfn export for="ReadableStream" lt="get a reader|getting a reader">get a reader</dfn> for
+ |stream| (a {{ReadableStream}}), return ? [$AcquireReadableStreamDefaultReader$](|stream|). The
+ result will be a {{ReadableStreamDefaultReader}}.
 
  <p class="note">This will throw an exception if |stream| is already [=ReadableStream/locked=].
 </div>
 
 <div algorithm>
- <p>To <dfn export for="ReadableStreamDefaultReader">set up</dfn> a newly-[=new|created-via-Web IDL=]
- {{ReadableStreamDefaultReader}} |reader| for a {{ReadableStream}} |stream|,
- perform ? [$SetUpReadableStreamDefaultReader$](|reader|, |stream|).
+ <p>To <dfn export for="ReadableStreamDefaultReader">set up</dfn> |reader| (a
+ newly-[=new|created-via-Web IDL=] {{ReadableStreamDefaultReader}}) for |stream| (a
+ {{ReadableStream}}), perform ? [$SetUpReadableStreamDefaultReader$](|reader|, |stream|).
 
  <p class="note">Subclasses of {{ReadableStreamDefaultReader}} will use the
  [=ReadableStreamDefaultReader/set up=] operation directly on the [=this=] value inside their
@@ -7139,14 +7139,14 @@ failures should be handled by the calling specification.
 </div>
 
 <p algorithm>To <dfn export for="ReadableStreamDefaultReader" lt="read a chunk|reading a chunk">read
-a chunk</dfn> from a {{ReadableStreamDefaultReader}} |reader|, given a [=read request=]
-|readRequest|, perform ! [$ReadableStreamDefaultReaderRead$](|reader|, |readRequest|).
+a chunk</dfn> from |reader| (a {{ReadableStreamDefaultReader}}), given |readRequest| (a
+[=read request=]), perform ! [$ReadableStreamDefaultReaderRead$](|reader|, |readRequest|).
 
 <div algorithm="read all bytes">
  <p>To <dfn export for="ReadableStreamDefaultReader" lt="read all bytes|reading all bytes">read all
- bytes</dfn> from a {{ReadableStreamDefaultReader}} |reader|, given |successSteps|,
- which is an algorithm accepting a [=byte sequence=], and |failureSteps|, which is an algorithm
- accepting a JavaScript value: [=read-loop=] given |reader|, a new [=byte sequence=],
+ bytes</dfn> from |reader| (a {{ReadableStreamDefaultReader}}), given |successSteps|
+ (an algorithm accepting a [=byte sequence=]) and |failureSteps| (an algorithm
+ accepting a JavaScript value): [=read-loop=] given |reader|, a new [=byte sequence=],
  |successSteps|, and |failureSteps|.
 
  <div algorithm="read-loop">
@@ -7180,21 +7180,21 @@ a chunk</dfn> from a {{ReadableStreamDefaultReader}} |reader|, given a [=read re
  {{ReadableStreamDefaultReader}}, or accessing the chunks directly.
 </div>
 
-<p algorithm>To <dfn export for="ReadableStreamDefaultReader">release</dfn> a
-{{ReadableStreamDefaultReader}} |reader|, perform !
+<p algorithm>To <dfn export for="ReadableStreamDefaultReader">release</dfn> |reader| (a
+{{ReadableStreamDefaultReader}}), perform !
 [$ReadableStreamDefaultReaderRelease$](|reader|).
 
-<p algorithm>To <dfn export for="ReadableStreamDefaultReader">cancel</dfn> a
-{{ReadableStreamDefaultReader}} |reader| with |reason|, perform !
+<p algorithm>To <dfn export for="ReadableStreamDefaultReader">cancel</dfn> |reader| (a
+{{ReadableStreamDefaultReader}}) given |reason|, perform !
 [$ReadableStreamReaderGenericCancel$](|reader|, |reason|). The return value will be a promise
 that either fulfills with undefined, or rejects with a failure reason.
 
-<p algorithm>To <dfn export for="ReadableStream">cancel</dfn> a {{ReadableStream}} |stream| with
+<p algorithm>To <dfn export for="ReadableStream">cancel</dfn> |stream| (a {{ReadableStream}}) given
 |reason|, return ! [$ReadableStreamCancel$](|stream|, |reason|). The return value will be a promise
 that either fulfills with undefined, or rejects with a failure reason.
 
 <div algorithm>
- <p>To <dfn export for="ReadableStream" lt="tee|teeing">tee</dfn> a {{ReadableStream}} |stream|,
+ <p>To <dfn export for="ReadableStream" lt="tee|teeing">tee</dfn> |stream| (a {{ReadableStream}}),
  return ? [$ReadableStreamTee$](|stream|, true).
 
  <p class="note">Because we pass true as the second argument to [$ReadableStreamTee$], the second
@@ -7239,17 +7239,17 @@ for="ReadableStream">locked</dfn> if ! [$IsReadableStreamLocked$](|stream|) retu
 <h4 id="other-specs-ws-creation">Creation and manipulation</h4>
 
 <div algorithm="set up a WritableStream">
- To <dfn export for="WritableStream">set up</dfn> a newly-[=new|created-via-Web IDL=]
- {{WritableStream}} object |stream|, given an algorithm <dfn export for="WritableStream/set
- up"><var>writeAlgorithm</var></dfn>, an optional algorithm <dfn export for="WritableStream/set
- up"><var>closeAlgorithm</var></dfn>, an optional algorithm <dfn export for="WritableStream/set
- up"><var>abortAlgorithm</var></dfn>, an optional number <dfn export for="WritableStream/set
- up"><var>highWaterMark</var></dfn> (default 1), an optional algorithm <dfn export
- for="WritableStream/set up"><var>sizeAlgorithm</var></dfn>, perform the following steps.
- |writeAlgorithm| must be an algorithm that accepts a [=chunk=] object and returns a promise. If
- given, |closeAlgorithm| and |abortAlgorithm| may return a promise. If given, |sizeAlgorithm| must
- be an algorithm accepting [=chunk=] objects and returning a number; and if given, |highWaterMark|
- must be a non-negative, non-NaN number.
+ To <dfn export for="WritableStream">set up</dfn> |stream| (a newly-[=new|created-via-Web IDL=]
+ {{WritableStream}} object), given <dfn export for="WritableStream/set
+ up"><var>writeAlgorithm</var></dfn> (an algorithm), an optional <dfn export for="WritableStream/set
+ up"><var>closeAlgorithm</var></dfn> (an algorithm), an optional <dfn export for="WritableStream/set
+ up"><var>abortAlgorithm</var></dfn> (an algorithm), <dfn export for="WritableStream/set
+ up"><var>highWaterMark</var></dfn> (a number) with default 1, and an optional <dfn export
+ for="WritableStream/set up"><var>sizeAlgorithm</var></dfn> (an algorithm), perform the following
+ steps. |writeAlgorithm| must be an algorithm that accepts a [=chunk=] object and returns a promise.
+ If given, |closeAlgorithm| and |abortAlgorithm| may return a promise. If given, |sizeAlgorithm|
+ must be an algorithm accepting [=chunk=] objects and returning a number; and if given,
+ |highWaterMark| must be a non-negative, non-NaN number.
 
  1. Let |startAlgorithm| be an algorithm that returns undefined.
  1. Let |closeAlgorithmWrapper| be an algorithm that runs these steps:
@@ -7295,11 +7295,11 @@ for="ReadableStream">locked</dfn> if ! [$IsReadableStreamLocked$](|stream|) retu
 The following definitions must only be used on {{WritableStream}} instances initialized via the
 above [=WritableStream/set up=] algorithm:
 
-<p algorithm>To <dfn export for="WritableStream" lt="error|erroring">error</dfn> a
-{{WritableStream}} |stream| given a JavaScript value |e|, perform !
+<p algorithm>To <dfn export for="WritableStream" lt="error|erroring">error</dfn> |stream| (a
+{{WritableStream}}) given |e| (a JavaScript value), perform !
 [$WritableStreamDefaultControllerErrorIfNeeded$](|stream|.[=WritableStream/[[controller]]=], |e|).
 
-<p>The <dfn export for="WritableStream">signal</dfn> of a {{WritableStream}} |stream| is
+<p>The <dfn export for="WritableStream">signal</dfn> of |stream| (a {{WritableStream}}) is
 |stream|.[=WritableStream/[[controller]]=].[=WritableStreamDefaultController/[[abortController]]=]'s
 [=AbortController/signal=]. Specifications can [=AbortSignal/add=] or [=AbortSignal/remove=]
 algorithms to this {{AbortSignal}}, or consult whether it is [=AbortSignal/aborted=] and its
@@ -7319,17 +7319,17 @@ are created by web developers. They can all fail in various operation-specific w
 failures should be handled by the calling specification.
 
 <div algorithm>
- <p>To <dfn export for="WritableStream" lt="get a writer|getting a writer">get a writer</dfn> for a
- {{WritableStream}} |stream|, return ? [$AcquireWritableStreamDefaultWriter$](|stream|). The result
- will be a {{WritableStreamDefaultWriter}}.
+ <p>To <dfn export for="WritableStream" lt="get a writer|getting a writer">get a writer</dfn> for
+ |stream| (a {{WritableStream}}), return ? [$AcquireWritableStreamDefaultWriter$](|stream|). The
+ result will be a {{WritableStreamDefaultWriter}}.
 
  <p class="note">This will throw an exception if |stream| is already locked.
 </div>
 
 <div algorithm>
- <p>To <dfn export for="WritableStreamDefaultWriter">set up</dfn> a newly-[=new|created-via-Web IDL=]
- {{WritableStreamDefaultWriter}} |writer| for a {{WritableStream}} |stream|,
- perform ? [$SetUpWritableStreamDefaultWriter$](|writer|, |stream|).
+ <p>To <dfn export for="WritableStreamDefaultWriter">set up</dfn> |writer| (a
+ newly-[=new|created-via-Web IDL=] {{WritableStreamDefaultWriter}}) for |stream| (a
+ {{WritableStream}}), perform ? [$SetUpWritableStreamDefaultWriter$](|writer|, |stream|).
 
  <p class="note">Subclasses of {{WritableStreamDefaultWriter}} will use the
  [=WritableStreamDefaultWriter/set up=] operation directly on the [=this=] value inside their
@@ -7337,19 +7337,19 @@ failures should be handled by the calling specification.
 </div>
 
 <p algorithm>To <dfn export for="WritableStreamDefaultWriter" lt="write a chunk|writing a
-chunk">write a chunk</dfn> to a {{WritableStreamDefaultWriter}} |writer|, given a value |chunk|,
-return ! [$WritableStreamDefaultWriterWrite$](|writer|, |chunk|).
+chunk">write a chunk</dfn> to |writer| (a {{WritableStreamDefaultWriter}}), given |chunk| (a
+JavaScript value), return ! [$WritableStreamDefaultWriterWrite$](|writer|, |chunk|).
 
-<p algorithm>To <dfn export for="WritableStreamDefaultWriter">release</dfn> a
-{{WritableStreamDefaultWriter}} |writer|, perform !
+<p algorithm>To <dfn export for="WritableStreamDefaultWriter">release</dfn> |writer| (a
+{{WritableStreamDefaultWriter}}), perform !
 [$WritableStreamDefaultWriterRelease$](|writer|).
 
-<p algorithm>To <dfn export for="WritableStream" lt="close|closing">close</dfn> a {{WritableStream}}
-|stream|, return ! [$WritableStreamClose$](|stream|). The return value will be a promise that either
-fulfills with undefined, or rejects with a failure reason.
+<p algorithm>To <dfn export for="WritableStream" lt="close|closing">close</dfn> |stream| (a
+{{WritableStream}}), return ! [$WritableStreamClose$](|stream|). The return value will be a promise
+that either fulfills with undefined, or rejects with a failure reason.
 
-<p algorithm>To <dfn export for="WritableStream" lt="abort|aborting">abort</dfn> a
-{{WritableStream}} |stream| with |reason|, return ! [$WritableStreamAbort$](|stream|, |reason|). The
+<p algorithm>To <dfn export for="WritableStream" lt="abort|aborting">abort</dfn> |stream| (a
+{{WritableStream}}) given |reason|, return ! [$WritableStreamAbort$](|stream|, |reason|). The
 return value will be a promise that either fulfills with undefined, or rejects with a failure
 reason.
 
@@ -7358,18 +7358,20 @@ reason.
 <h4 id="other-specs-ts-creation">Creation and manipulation</h4>
 
 <div algorithm="create a TransformStream">
- To <dfn export for="TransformStream" lt="set up|setting up">set up</dfn> a
- newly-[=new|created-via-Web IDL=] {{TransformStream}} |stream| given an algorithm <dfn export
- for="TransformStream/set up"><var>transformAlgorithm</var></dfn>, an optional algorithm <dfn
- export for="TransformStream/set up"><var>flushAlgorithm</var></dfn>, and an optional algorithm <dfn
- export for="TransformStream/set up"><var>cancelAlgorithm</var></dfn>, perform the following steps.
- |transformAlgorithm| and, if given, |flushAlgorithm| and |cancelAlgorithm|, may return a promise.
+ To <dfn export for="TransformStream" lt="set up|setting up">set up</dfn> |stream| (a
+ newly-[=new|created-via-Web IDL=] {{TransformStream}}) given <dfn export
+ for="TransformStream/set up"><var>transformAlgorithm</var></dfn> (an algorithm), an optional <dfn
+ export for="TransformStream/set up"><var>flushAlgorithm</var></dfn> (an algorithm), and an
+ optional <dfn export for="TransformStream/set up"><var>cancelAlgorithm</var></dfn> (an algorithm),
+ perform the following steps. |transformAlgorithm| and, if given, |flushAlgorithm| and
+ |cancelAlgorithm|, may return a promise.
 
  1. Let |writableHighWaterMark| be 1.
  1. Let |writableSizeAlgorithm| be an algorithm that returns 1.
  1. Let |readableHighWaterMark| be 0.
  1. Let |readableSizeAlgorithm| be an algorithm that returns 1.
- 1. Let |transformAlgorithmWrapper| be an algorithm that runs these steps given a value |chunk|:
+ 1. Let |transformAlgorithmWrapper| be an algorithm that runs these steps given |chunk| (a
+    JavaScript value):
   1. Let |result| be the result of running |transformAlgorithm| given |chunk|. If this throws an
      exception |e|, return [=a promise rejected with=] |e|.
   1. If |result| is a {{Promise}}, then return |result|.
@@ -7379,7 +7381,8 @@ reason.
      null otherwise. If this throws an exception |e|, return [=a promise rejected with=] |e|.
   1. If |result| is a {{Promise}}, then return |result|.
   1. Return [=a promise resolved with=] undefined.
- 1. Let |cancelAlgorithmWrapper| be an algorithm that runs these steps given a value |reason|:
+ 1. Let |cancelAlgorithmWrapper| be an algorithm that runs these steps given |reason| (a
+    JavaScript value):
   1. Let |result| be the result of running |cancelAlgorithm| given |reason|, if |cancelAlgorithm|
      was given, or null otherwise. If this throws an exception |e|, return
      [=a promise rejected with=] |e|.
@@ -7430,16 +7433,16 @@ above [=TransformStream/set up=] algorithm. Usually they are called as part of
 <var>[=TransformStream/set up/transformAlgorithm=]</var> or
 <var>[=TransformStream/set up/flushAlgorithm=]</var>.
 
-<p algorithm>To <dfn export for="TransformStream">enqueue</dfn> the JavaScript value |chunk| into a
-{{TransformStream}} |stream|, perform !
+<p algorithm>To <dfn export for="TransformStream">enqueue</dfn> |chunk| (a JavaScript value) into
+|stream| (a {{TransformStream}}), perform !
 [$TransformStreamDefaultControllerEnqueue$](|stream|.[=TransformStream/[[controller]]=], |chunk|).
 
-<p algorithm>To <dfn export for="TransformStream">terminate</dfn> a {{TransformStream}} |stream|,
+<p algorithm>To <dfn export for="TransformStream">terminate</dfn> |stream| (a {{TransformStream}}),
 perform !
 [$TransformStreamDefaultControllerTerminate$](|stream|.[=TransformStream/[[controller]]=]).
 
-<p algorithm>To <dfn export for="TransformStream">error</dfn> a {{TransformStream}} |stream| given a
-JavaScript value |e|, perform !
+<p algorithm>To <dfn export for="TransformStream">error</dfn> |stream| (a {{TransformStream}}) given
+|e| (a JavaScript value), perform !
 [$TransformStreamDefaultControllerError$](|stream|.[=TransformStream/[[controller]]=], |e|).
 
 <h4 id="other-specs-ts-wrapping">Wrapping into a custom class</h4>
@@ -7559,16 +7562,16 @@ sense to pass them to {{ReadableStream/pipeThrough()}}.
 <h3 id="other-specs-piping">Piping</h3>
 
 <div algorithm="ReadableStream pipe to">
- The result of a {{ReadableStream}} |readable| <dfn export for="ReadableStream" lt="pipe|pipe
- to|piped to|piping to">piped to</dfn> a {{WritableStream}} |writable|, given an optional boolean
+ The result of |readable| (a {{ReadableStream}}) <dfn export for="ReadableStream" lt="pipe|pipe
+ to|piped to|piping to">piped to</dfn> |writable| (a {{WritableStream}}), given
  <dfn export for="ReadableStream/pipe to,ReadableStream/piped to"><var>preventClose</var></dfn>
- (default false), an optional boolean <dfn export for="ReadableStream/pipe to,ReadableStream/piped
- to"><var>preventAbort</var></dfn> (default false), an optional boolean <dfn export
- for="ReadableStream/pipe to,ReadableStream/piped to"><var>preventCancel</var></dfn> (default
- false), and an optional {{AbortSignal}} <dfn export for="ReadableStream/pipe
- to,ReadableStream/piped to"><var>signal</var></dfn>, is given by performing the following steps.
- They will return a {{Promise}} that fulfills when the pipe completes, or rejects with an exception
- if it fails.
+ (a boolean) with default false, <dfn export for="ReadableStream/pipe to,ReadableStream/piped
+ to"><var>preventAbort</var></dfn> (a boolean) with default false, <dfn export
+ for="ReadableStream/pipe to,ReadableStream/piped to"><var>preventCancel</var></dfn> (a boolean)
+ with default false, and an optional <dfn export for="ReadableStream/pipe
+ to,ReadableStream/piped to"><var>signal</var></dfn> (an {{AbortSignal}}), is given by performing
+ the following steps. They will return a {{Promise}} that fulfills when the pipe completes, or
+ rejects with an exception if it fails.
 
  1. Assert: ! [$IsReadableStreamLocked$](|readable|) is false.
  1. Assert: ! [$IsWritableStreamLocked$](|writable|) is false.
@@ -7582,16 +7585,16 @@ sense to pass them to {{ReadableStream/pipeThrough()}}.
 </div>
 
 <div algorithm="ReadableStream pipe through">
- The result of a {{ReadableStream}} |readable| <dfn export for="ReadableStream" lt="pipe
- through|piped through|piping through">piped through</dfn> a {{TransformStream}} |transform|, given
- an optional boolean <dfn export for="ReadableStream/pipe through,ReadableStream/piped
- through"><var>preventClose</var></dfn> (default false), an optional boolean <dfn export
+ The result of |readable| (a {{ReadableStream}}) <dfn export for="ReadableStream" lt="pipe
+ through|piped through|piping through">piped through</dfn> |transform| (a {{TransformStream}}),
+ given <dfn export for="ReadableStream/pipe through,ReadableStream/piped
+ through"><var>preventClose</var></dfn> (a boolean) with default false, <dfn export
  for="ReadableStream/pipe through,ReadableStream/piped through"><var>preventAbort</var></dfn>
- (default false), an optional boolean <dfn export for="ReadableStream/pipe
- through,ReadableStream/piped through"><var>preventCancel</var></dfn> (default false), and an
- optional {{AbortSignal}} <dfn export for="ReadableStream/pipe through,ReadableStream/piped
- through"><var>signal</var></dfn>, is given by performing the following steps. The result will be
- the [=readable side=] of |transform|.
+ (a boolean) with default false, <dfn export for="ReadableStream/pipe
+ through,ReadableStream/piped through"><var>preventCancel</var></dfn> (a boolean) with default
+ false, and an optional <dfn export for="ReadableStream/pipe through,ReadableStream/piped
+ through"><var>signal</var></dfn> (an {{AbortSignal}}), is given by performing the following
+ steps. The result will be the [=readable side=] of |transform|.
 
  1. Assert: ! [$IsReadableStreamLocked$](|readable|) is false.
  1. Assert: ! [$IsWritableStreamLocked$](|transform|.[=TransformStream/[[writable]]=]) is false.
@@ -7604,8 +7607,8 @@ sense to pass them to {{ReadableStream/pipeThrough()}}.
 </div>
 
 <div algorithm>
- To <dfn export for="ReadableStream" lt="create a proxy|creating a proxy">create a proxy</dfn> for a
- {{ReadableStream}} |stream|, perform the following steps. The result will be a new
+ To <dfn export for="ReadableStream" lt="create a proxy|creating a proxy">create a proxy</dfn> for
+ |stream| (a {{ReadableStream}}), perform the following steps. The result will be a new
  {{ReadableStream}} object which pulls its data from |stream|, while |stream| itself becomes
  immediately [=ReadableStream/locked=] and [=ReadableStream/disturbed=].
 
