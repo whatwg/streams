@@ -6,7 +6,6 @@ const path = require('path');
 const fs = require('fs');
 const { promisify } = require('util');
 const wptRunner = require('wpt-runner');
-const { minimatch } = require('minimatch');
 const loadInWindow = require('./load-in-window.js');
 const readFileAsync = promisify(fs.readFile);
 
@@ -70,8 +69,8 @@ async function main() {
         return false;
       }
 
-      return filterGlobs.some(glob => minimatch(testPath, glob)) &&
-        !excludeGlobs.some(glob => minimatch(testPath, glob));
+      return filterGlobs.some(glob => path.matchesGlob(testPath, glob)) &&
+        !excludeGlobs.some(glob => path.matchesGlob(testPath, glob));
     }
   });
 
