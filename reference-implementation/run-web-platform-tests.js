@@ -7,6 +7,7 @@ const fs = require('fs');
 const { promisify } = require('util');
 const wptRunner = require('wpt-runner');
 const { minimatch } = require('minimatch');
+const loadInWindow = require('./load-in-window.js');
 const readFileAsync = promisify(fs.readFile);
 
 // wpt-runner does not yet support unhandled rejection tracking a la
@@ -27,7 +28,7 @@ main().catch(e => {
 });
 
 async function main() {
-  const bundlePath = path.resolve(__dirname, 'bundle.js');
+  const entryPath = path.resolve(__dirname, 'lib/index.js');
   const wptPath = path.resolve(__dirname, 'web-platform-tests');
   const testsPath = path.resolve(wptPath, 'streams');
 
@@ -43,9 +44,6 @@ async function main() {
     'transferable/transform-stream-members.any.html' // FIXME: reenable if structuredClone is aligned.
   ];
   const anyTestPattern = /\.any\.html$/;
-
-  let bundledJS = await readFileAsync(bundlePath, { encoding: 'utf8' });
-  bundledJS = `${bundledJS}\n//# sourceURL=file://${bundlePath}`;
 
   const failures = await wptRunner(testsPath, {
     rootURL: 'streams/',
@@ -64,7 +62,7 @@ async function main() {
           }
         };
       };
-      window.eval(bundledJS);
+      loadInWindow(window, entryPath);
     },
     filter(testPath) {
       // Ignore the window-specific and worker-specific tests

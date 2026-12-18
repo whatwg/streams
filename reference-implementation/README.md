@@ -4,7 +4,7 @@ This folder contains a reference implementation of the streams standard, inside 
 
 ## Reference implementation
 
-The reference implementation is meant to be a fairly close transcription of the spec into JavaScript. It is written in modern JavaScript and primarily tested in [Node.js](https://nodejs.org/en/); at least version 6.0.0 is required.
+The reference implementation is meant to be a fairly close transcription of the spec into JavaScript. It is written in modern JavaScript and primarily tested in [Node.js](https://nodejs.org/en/); at least version 22.14.0 is required.
 
 ## Tests
 

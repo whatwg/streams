@@ -7,7 +7,7 @@ const { ExtractHighWaterMark, ExtractSizeAlgorithm } = require('./abstract-ops/q
 const aos = require('./abstract-ops/readable-streams.js');
 const wsAOs = require('./abstract-ops/writable-streams.js');
 
-const idlUtils = require('../generated/utils.js');
+const idlUtils = require('../generated/webidl2js-api.js');
 const UnderlyingSource = require('../generated/UnderlyingSource.js');
 
 exports.implementation = class ReadableStreamImpl {
