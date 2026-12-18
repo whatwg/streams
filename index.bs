@@ -59,7 +59,6 @@ urlPrefix: https://tc39.es/ecma262/; spec: ECMASCRIPT
   url: sec-object-type
    text: is an Object
    text: is not an Object
- type: abstract-op
  text: TypeError; url: #sec-native-error-types-used-in-this-standard-typeerror; type: exception
  text: map; url: #sec-array.prototype.map; type: method; for: Array.prototype
 </pre>
