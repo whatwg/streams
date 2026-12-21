@@ -58,8 +58,6 @@ urlPrefix: https://tc39.es/ecma262/; spec: ECMASCRIPT
   url: sec-object-type
    text: is an Object
    text: is not an Object
- type: abstract-op
-  text: IsInteger; url: #sec-isinteger
  text: TypeError; url: #sec-native-error-types-used-in-this-standard-typeerror; type: exception
  text: map; url: #sec-array.prototype.map; type: method; for: Array.prototype
 </pre>
@@ -1048,7 +1046,7 @@ default-reader-asynciterator-prototype-internal-slots">Asynchronous iteration</h
   ::
    1. Perform ! [$ReadableStreamDefaultReaderRelease$](|reader|).
    1. [=Reject=] |promise| with |e|.
- 1. Perform ! [$ReadableStreamDefaultReaderRead$]([=this=], |readRequest|).
+ 1. Perform ! [$ReadableStreamDefaultReaderRead$](|reader|, |readRequest|).
  1. Return |promise|.
 </div>
 
@@ -1447,7 +1445,7 @@ value: newViewOnSameMemory, done: true }</code> for closed streams. If the strea
  method steps are:
 
  1. If |view|.\[[ByteLength]] is 0, return [=a promise rejected with=] a {{TypeError}} exception.
- 1. If |view|.\[[ViewedArrayBuffer]].\[[ByteLength]] is 0, return [=a promise rejected
+ 1. If |view|.\[[ViewedArrayBuffer]].\[[ArrayBufferByteLength]] is 0, return [=a promise rejected
     with=] a {{TypeError}} exception.
  1. If ! [$IsDetachedBuffer$](|view|.\[[ViewedArrayBuffer]]) is true, return
     [=a promise rejected with=] a {{TypeError}} exception.
@@ -1877,7 +1875,7 @@ has the following [=struct/items=]:
 for="ReadableByteStreamController">enqueue(|chunk|)</dfn> method steps are:
 
  1. If |chunk|.\[[ByteLength]] is 0, throw a {{TypeError}} exception.
- 1. If |chunk|.\[[ViewedArrayBuffer]].\[[ByteLength]] is 0, throw a {{TypeError}}
+ 1. If |chunk|.\[[ViewedArrayBuffer]].\[[ArrayBufferByteLength]] is 0, throw a {{TypeError}}
     exception.
  1. If [=this=].[=ReadableByteStreamController/[[closeRequested]]=] is true, throw a {{TypeError}}
     exception.
@@ -2062,10 +2060,12 @@ following table:
 
  1. If [=this=].[=ReadableStreamBYOBRequest/[[controller]]=] is undefined, throw a {{TypeError}}
     exception.
- 1. If ! [$IsDetachedBuffer$]([=this=].[=ReadableStreamBYOBRequest/[[view]]=].\[[ArrayBuffer]])
-    is true, throw a {{TypeError}} exception.
+ 1. If ! [$IsDetachedBuffer$](
+    [=this=].[=ReadableStreamBYOBRequest/[[view]]=].\[[ViewedArrayBuffer]]) is true, throw a
+    {{TypeError}} exception.
  1. Assert: [=this=].[=ReadableStreamBYOBRequest/[[view]]=].\[[ByteLength]] &gt; 0.
- 1. Assert: [=this=].[=ReadableStreamBYOBRequest/[[view]]=].\[[ViewedArrayBuffer]].\[[ByteLength]]
+ 1. Assert:
+    [=this=].[=ReadableStreamBYOBRequest/[[view]]=].\[[ViewedArrayBuffer]].\[[ArrayBufferByteLength]]
     &gt; 0.
  1. Perform ?
     [$ReadableByteStreamControllerRespond$]([=this=].[=ReadableStreamBYOBRequest/[[controller]]=],
@@ -2114,7 +2114,7 @@ The following abstract operations operate on {{ReadableStream}} instances at a h
 <div algorithm>
  <dfn abstract-op noexport lt="CreateReadableStream"
  id="create-readable-stream">CreateReadableStream(|startAlgorithm|, |pullAlgorithm|,
- |cancelAlgorithm|[, |highWaterMark|, [, |sizeAlgorithm|]])</dfn> performs the following steps:
+ |cancelAlgorithm|[, |highWaterMark|[, |sizeAlgorithm|]])</dfn> performs the following steps:
 
  1. If |highWaterMark| was not passed, set it to 1.
  1. If |sizeAlgorithm| was not passed, set it to an algorithm that returns 1.
@@ -3259,7 +3259,7 @@ The following abstract operations support the implementation of the
  |pullIntoDescriptor|)</dfn> performs the following steps:
 
  1. Assert: |stream|.[=ReadableStream/[[state]]=] is not "`errored`".
- 1. Assert: |pullIntoDescriptor|.[=pull-into descriptor/reader type=] is not "`none`".
+ 1. Assert: |pullIntoDescriptor|'s [=pull-into descriptor/reader type=] is not "`none`".
  1. Let |done| be false.
  1. If |stream|.[=ReadableStream/[[state]]=] is "`closed`",
   1. Assert: the remainder after dividing |pullIntoDescriptor|'s [=pull-into descriptor/bytes filled=]
@@ -3407,8 +3407,8 @@ The following abstract operations support the implementation of the
     [=list/is empty=], or |controller|.[=ReadableByteStreamController/[[pendingPullIntos]]=][0]
     is |pullIntoDescriptor|.
  1. Assert: |controller|.[=ReadableByteStreamController/[[byobRequest]]=] is null.
- 1. Set |pullIntoDescriptor|'s [=pull-into descriptor/bytes filled=] to [=pull-into
-    descriptor/bytes filled=] + |size|.
+ 1. Set |pullIntoDescriptor|'s [=pull-into descriptor/bytes filled=] to |pullIntoDescriptor|'s
+    [=pull-into descriptor/bytes filled=] + |size|.
 </div>
 
 <div algorithm>
@@ -3795,10 +3795,10 @@ The following abstract operations support the implementation of the
  1. Otherwise,
   1. Assert: |state| is "`readable`".
   1. If |view|.\[[ByteLength]] is 0, throw a {{TypeError}} exception.
- 1. If |firstDescriptor|'s [=pull-into descriptor/byte offset=] + |firstDescriptor|' [=pull-into
+ 1. If |firstDescriptor|'s [=pull-into descriptor/byte offset=] + |firstDescriptor|'s [=pull-into
     descriptor/bytes filled=] is not |view|.\[[ByteOffset]], throw a {{RangeError}} exception.
  1. If |firstDescriptor|'s [=pull-into descriptor/buffer byte length=] is not
-    |view|.\[[ViewedArrayBuffer]].\[[ByteLength]], throw a {{RangeError}} exception.
+    |view|.\[[ViewedArrayBuffer]].\[[ArrayBufferByteLength]], throw a {{RangeError}} exception.
  1. If |firstDescriptor|'s [=pull-into descriptor/bytes filled=] + |view|.\[[ByteLength]] >
     |firstDescriptor|'s [=pull-into descriptor/byte length=], throw a {{RangeError}} exception.
  1. Let |viewByteLength| be |view|.\[[ByteLength]].
@@ -3846,7 +3846,6 @@ The following abstract operations support the implementation of the
 
  1. Assert: |stream|.[=ReadableStream/[[controller]]=] is undefined.
  1. If |autoAllocateChunkSize| is not undefined,
-  1. Assert: ! [$IsInteger$](|autoAllocateChunkSize|) is true.
   1. Assert: |autoAllocateChunkSize| is positive.
  1. Set |controller|.[=ReadableByteStreamController/[[stream]]=] to |stream|.
  1. Set |controller|.[=ReadableByteStreamController/[[pullAgain]]=] and
@@ -6001,7 +6000,7 @@ The following abstract operations operate on {{TransformStream}} instances at a 
 
  1. Assert: |stream|.[=TransformStream/[[backpressure]]=] is not |backpressure|.
  1. If |stream|.[=TransformStream/[[backpressureChangePromise]]=] is not undefined, [=resolve=]
-    stream.[=TransformStream/[[backpressureChangePromise]]=] with undefined.
+    |stream|.[=TransformStream/[[backpressureChangePromise]]=] with undefined.
  1. Set |stream|.[=TransformStream/[[backpressureChangePromise]]=] to [=a new promise=].
  1. Set |stream|.[=TransformStream/[[backpressure]]=] to |backpressure|.
 </div>
@@ -6178,7 +6177,7 @@ side=] of [=transform streams=].
  1. If |controller|.[=TransformStreamDefaultController/[[finishPromise]]=] is not undefined, return
     |controller|.[=TransformStreamDefaultController/[[finishPromise]]=].
  1. Let |readable| be |stream|.[=TransformStream/[[readable]]=].
- 1. Let |controller|.[=TransformStreamDefaultController/[[finishPromise]]=] be a new promise.
+ 1. Set |controller|.[=TransformStreamDefaultController/[[finishPromise]]=] to [=a new promise=].
  1. Let |cancelPromise| be the result of performing
     |controller|.[=TransformStreamDefaultController/[[cancelAlgorithm]]=], passing |reason|.
  1. Perform ! [$TransformStreamDefaultControllerClearAlgorithms$](|controller|).
@@ -6205,7 +6204,7 @@ side=] of [=transform streams=].
  1. If |controller|.[=TransformStreamDefaultController/[[finishPromise]]=] is not undefined, return
     |controller|.[=TransformStreamDefaultController/[[finishPromise]]=].
  1. Let |readable| be |stream|.[=TransformStream/[[readable]]=].
- 1. Let |controller|.[=TransformStreamDefaultController/[[finishPromise]]=] be a new promise.
+ 1. Set |controller|.[=TransformStreamDefaultController/[[finishPromise]]=] to [=a new promise=].
  1. Let |flushPromise| be the result of performing
     |controller|.[=TransformStreamDefaultController/[[flushAlgorithm]]=].
  1. Perform ! [$TransformStreamDefaultControllerClearAlgorithms$](|controller|).
@@ -6237,7 +6236,7 @@ side=] of [=transform streams=].
  1. If |controller|.[=TransformStreamDefaultController/[[finishPromise]]=] is not undefined, return
     |controller|.[=TransformStreamDefaultController/[[finishPromise]]=].
  1. Let |writable| be |stream|.[=TransformStream/[[writable]]=].
- 1. Let |controller|.[=TransformStreamDefaultController/[[finishPromise]]=] be a new promise.
+ 1. Set |controller|.[=TransformStreamDefaultController/[[finishPromise]]=] to [=a new promise=].
  1. Let |cancelPromise| be the result of performing
     |controller|.[=TransformStreamDefaultController/[[cancelAlgorithm]]=], passing |reason|.
  1. Perform ! [$TransformStreamDefaultControllerClearAlgorithms$](|controller|).
