@@ -7990,7 +7990,7 @@ function makeWritableFileStream(filename) {
     },
 
     write(chunk) {
-      return fileHandle.write(chunk, 0, chunk.length);
+      return fileHandle.write(chunk);
     },
 
     close() {
@@ -8027,7 +8027,7 @@ to [=producers=] that they would benefit from backing off and stopping writing, 
 
 The way in which the writable stream queues up writes is especially important in this case, since
 as stated in <a
-href="https://nodejs.org/api/fs.html#fs_filehandle_write_buffer_offset_length_position">the
+href="https://nodejs.org/api/fs.html#filehandlewritestring-position-encoding">the
 documentation for <code>fileHandle.write</code></a>, "it is unsafe to use
 <code>filehandle.write</code> multiple times on the same file without waiting for the promise." But
 we don't have to worry about that when writing the <code>makeWritableFileStream</code> function,
