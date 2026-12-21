@@ -6907,8 +6907,8 @@ to grow organically as needed.
  up"><var>highWaterMark</var></dfn> (a number) with default 1, and an optional <dfn export
  for="ReadableStream/set up"><var>sizeAlgorithm</var></dfn> (an algorithm), perform the following
  steps. If given, |pullAlgorithm| and |cancelAlgorithm| may return a promise. If given,
- |sizeAlgorithm| must be an algorithm accepting [=chunk=] objects and returning a number; and if
- given, |highWaterMark| must be a non-negative, non-NaN number.
+ |sizeAlgorithm| must be an algorithm accepting [=chunk=] objects and returning a number.
+ |highWaterMark| must be a non-negative, non-NaN number.
 
  1. Let |startAlgorithm| be an algorithm that returns undefined.
  1. Let |pullAlgorithmWrapper| be an algorithm that runs these steps:
@@ -6916,7 +6916,8 @@ to grow organically as needed.
      otherwise. If this throws an exception |e|, return [=a promise rejected with=] |e|.
   1. If |result| is a {{Promise}}, then return |result|.
   1. Return [=a promise resolved with=] undefined.
- 1. Let |cancelAlgorithmWrapper| be an algorithm that runs these steps given |reason|:
+ 1. Let |cancelAlgorithmWrapper| be an algorithm that runs these steps given |reason| (a
+    JavaScript value):
   1. Let |result| be the result of running |cancelAlgorithm| given |reason|, if |cancelAlgorithm|
      was given, or null otherwise. If this throws an exception |e|, return
      [=a promise rejected with=] |e|.
@@ -6937,7 +6938,7 @@ to grow organically as needed.
  support"><var>cancelAlgorithm</var></dfn> (an algorithm), and <dfn export
  for="ReadableStream/set up with byte reading support"><var>highWaterMark</var></dfn> (a number)
  with default 0, perform the following steps. If given, |pullAlgorithm| and |cancelAlgorithm| may
- return a promise. If given, |highWaterMark| must be a non-negative, non-NaN number.
+ return a promise. |highWaterMark| must be a non-negative, non-NaN number.
 
  1. Let |startAlgorithm| be an algorithm that returns undefined.
  1. Let |pullAlgorithmWrapper| be an algorithm that runs these steps:
@@ -7086,8 +7087,8 @@ the [=byte sequence=], instead of aggressively [=ReadableStream/enqueueing=] the
 this algorithm might want to use the number of remaining bytes as a [=backpressure=] signal.
 
 <div algorithm>
- To <dfn export for="ReadableStream">pull from bytes</dfn> given |bytes| (a [=byte sequence=]) into
- |stream| (a {{ReadableStream}}):
+ To <dfn export for="ReadableStream">pull from bytes</dfn> into |stream| (a {{ReadableStream}}),
+ given |bytes| (a [=byte sequence=]):
 
  1. Assert: |stream|.[=ReadableStream/[[controller]]=] [=implements=]
     {{ReadableByteStreamController}}.
@@ -7150,8 +7151,9 @@ a chunk</dfn> from |reader| (a {{ReadableStreamDefaultReader}}), given |readRequ
  |successSteps|, and |failureSteps|.
 
  <div algorithm="read-loop">
-  For the purposes of the above algorithm, to <dfn>read-loop</dfn> given |reader|, |bytes|,
-  |successSteps|, and |failureSteps|:
+  For the purposes of the above algorithm, to <dfn>read-loop</dfn> given |reader| (a
+  {{ReadableStreamDefaultReader}}), |bytes| (a [=byte sequence=]), |successSteps| (an algorithm
+  accepting a [=byte sequence=]), and |failureSteps| (an algorithm accepting a JavaScript value):
 
   1. Let |readRequest| be a new [=read request=] with the following [=struct/items=]:
    : [=read request/chunk steps=], given |chunk|
@@ -7185,13 +7187,13 @@ a chunk</dfn> from |reader| (a {{ReadableStreamDefaultReader}}), given |readRequ
 [$ReadableStreamDefaultReaderRelease$](|reader|).
 
 <p algorithm>To <dfn export for="ReadableStreamDefaultReader">cancel</dfn> |reader| (a
-{{ReadableStreamDefaultReader}}) given |reason|, perform !
+{{ReadableStreamDefaultReader}}) given |reason| (a JavaScript value), perform !
 [$ReadableStreamReaderGenericCancel$](|reader|, |reason|). The return value will be a promise
 that either fulfills with undefined, or rejects with a failure reason.
 
 <p algorithm>To <dfn export for="ReadableStream">cancel</dfn> |stream| (a {{ReadableStream}}) given
-|reason|, return ! [$ReadableStreamCancel$](|stream|, |reason|). The return value will be a promise
-that either fulfills with undefined, or rejects with a failure reason.
+|reason| (a JavaScript value), return ! [$ReadableStreamCancel$](|stream|, |reason|). The return
+value will be a promise that either fulfills with undefined, or rejects with a failure reason.
 
 <div algorithm>
  <p>To <dfn export for="ReadableStream" lt="tee|teeing">tee</dfn> |stream| (a {{ReadableStream}}),
@@ -7248,8 +7250,8 @@ for="ReadableStream">locked</dfn> if ! [$IsReadableStreamLocked$](|stream|) retu
  for="WritableStream/set up"><var>sizeAlgorithm</var></dfn> (an algorithm), perform the following
  steps. |writeAlgorithm| must be an algorithm that accepts a [=chunk=] object and returns a promise.
  If given, |closeAlgorithm| and |abortAlgorithm| may return a promise. If given, |sizeAlgorithm|
- must be an algorithm accepting [=chunk=] objects and returning a number; and if given,
- |highWaterMark| must be a non-negative, non-NaN number.
+ must be an algorithm accepting [=chunk=] objects and returning a number. |highWaterMark| must be
+ a non-negative, non-NaN number.
 
  1. Let |startAlgorithm| be an algorithm that returns undefined.
  1. Let |closeAlgorithmWrapper| be an algorithm that runs these steps:
@@ -7257,7 +7259,8 @@ for="ReadableStream">locked</dfn> if ! [$IsReadableStreamLocked$](|stream|) retu
      null otherwise. If this throws an exception |e|, return [=a promise rejected with=] |e|.
   1. If |result| is a {{Promise}}, then return |result|.
   1. Return [=a promise resolved with=] undefined.
- 1. Let |abortAlgorithmWrapper| be an algorithm that runs these steps given |reason|:
+ 1. Let |abortAlgorithmWrapper| be an algorithm that runs these steps given |reason| (a
+    JavaScript value):
   1. Let |result| be the result of running |abortAlgorithm| given |reason|, if |abortAlgorithm| was
      given, or null otherwise. If this throws an exception |e|, return [=a promise rejected with=]
      |e|.
@@ -7349,9 +7352,9 @@ JavaScript value), return ! [$WritableStreamDefaultWriterWrite$](|writer|, |chun
 that either fulfills with undefined, or rejects with a failure reason.
 
 <p algorithm>To <dfn export for="WritableStream" lt="abort|aborting">abort</dfn> |stream| (a
-{{WritableStream}}) given |reason|, return ! [$WritableStreamAbort$](|stream|, |reason|). The
-return value will be a promise that either fulfills with undefined, or rejects with a failure
-reason.
+{{WritableStream}}) given |reason| (a JavaScript value), return !
+[$WritableStreamAbort$](|stream|, |reason|). The return value will be a promise that either
+fulfills with undefined, or rejects with a failure reason.
 
 <h3 id="other-specs-ts">Transform streams</h3>
 
