@@ -2,7 +2,6 @@
 Group: WHATWG
 H1: Streams
 Shortname: streams
-Text Macro: TWITTER streamsstandard
 Text Macro: LATESTRD 2026-08
 Abstract: This specification provides APIs for creating, composing, and consuming streams of data
 Abstract: that map efficiently to low-level I/O primitives.
