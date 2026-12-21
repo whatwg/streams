@@ -7087,8 +7087,8 @@ the [=byte sequence=], instead of aggressively [=ReadableStream/enqueueing=] the
 this algorithm might want to use the number of remaining bytes as a [=backpressure=] signal.
 
 <div algorithm>
- To <dfn export for="ReadableStream">pull from bytes</dfn> into |stream| (a {{ReadableStream}}),
- given |bytes| (a [=byte sequence=]):
+ To <dfn export for="ReadableStream">pull from bytes</dfn> |bytes| (a [=byte sequence=]) into
+ |stream| (a {{ReadableStream}}):
 
  1. Assert: |stream|.[=ReadableStream/[[controller]]=] [=implements=]
     {{ReadableByteStreamController}}.
