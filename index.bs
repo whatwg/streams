@@ -8267,11 +8267,9 @@ const ts = mapperTransformStream(chunk => JSON.parse(chunk));
 const writer = ts.writable.getWriter();
 const reader = ts.readable.getReader();
 
-writer.write("[1, ");
-
 // Logs a SyntaxError, twice:
+writer.write("[1, ").catch(e => console.error(e));
 reader.read().catch(e => console.error(e));
-writer.write("{}").catch(e => console.error(e));
 </xmp>
 
 <h3 id="example-identity-transform-usages">Using an identity transform stream as a primitive to
