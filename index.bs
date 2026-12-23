@@ -8069,14 +8069,17 @@ class WebSocketSource {
 
   start(controller) {
     this._ws.onmessage = event => controller.enqueue(event.data);
-    this._ws.onclose = () => controller.close();
+    this._onClose = () => controller.close();
+    this._ws.addEventListener("close", this._onClose, { once: true });
 
     this._ws.addEventListener("error", () => {
+      this._ws.removeEventListener("close", this._onClose);
       controller.error(new Error("The WebSocket errored!"));
     });
   }
 
   cancel() {
+    this._ws.removeEventListener("close", this._onClose);
     this._ws.close();
   }
 }
@@ -8139,9 +8142,10 @@ reader.read().then(({ value, done }) => {
 });
 </xmp>
 
-Note how in this setup canceling the <code>readable</code> side will implicitly close the
-<code>writable</code> side, and similarly, closing or aborting the <code>writable</code> side will
-implicitly close the <code>readable</code> side.
+Canceling the <code>readable</code> side closes the socket, which the
+<code>writable</code> side treats as an unexpected close. Closing or aborting the
+<code>writable</code> side also closes the socket. A clean close in turn closes the
+<code>readable</code> side.
 
 <p class="note">See <a href="#note-web-socket-wrapping-examples">the earlier note</a> about this
 style of wrapping web sockets into streams.
