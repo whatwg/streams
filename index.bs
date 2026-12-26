@@ -2216,12 +2216,15 @@ The following abstract operations operate on {{ReadableStream}} instances at a h
      1. If |dest|.[=WritableStream/[[state]]=] is "`writable`", return !
         [$WritableStreamAbort$](|dest|, |error|).
      1. Otherwise, return [=a promise resolved with=] undefined.
-   1. If |preventCancel| is false, [=set/append=] the following action action to |actions|:
+   1. If |preventCancel| is false, [=set/append=] the following action to |actions|:
      1. If |source|.[=ReadableStream/[[state]]=] is "`readable`", return !
         [$ReadableStreamCancel$](|source|, |error|).
      1. Otherwise, return [=a promise resolved with=] undefined.
-   1. [=Shutdown with an action=] consisting of [=getting a promise to wait for all=] of the actions
-      in |actions|, and with |error|.
+   1. [=Shutdown with an action=] consisting of the following steps, and with |error|:
+     1. Let |promises| be an empty [=list=].
+     1. [=set/For each=] |action| of |actions|, [=list/append=] the result of performing |action|
+        to |promises|.
+     1. Return the result of [=getting a promise to wait for all=] with |promises| and any [=realm=].
   1. If |signal| is [=AbortSignal/aborted=], perform |abortAlgorithm| and return |promise|.
   1. [=AbortSignal/Add=] |abortAlgorithm| to |signal|.
  1. [=In parallel=] <span class="XXX">but not really; see <a
