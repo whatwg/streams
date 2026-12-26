@@ -150,24 +150,16 @@ function ReadableStreamPipeTo(source, dest, preventClose, preventAbort, preventC
     if (signal !== undefined) {
       abortAlgorithm = () => {
         const error = signal.reason;
-        const actions = [];
-        if (preventAbort === false) {
-          actions.push(() => {
-            if (dest._state === 'writable') {
-              return WritableStreamAbort(dest, error);
-            }
-            return promiseResolvedWith(undefined);
-          });
-        }
-        if (preventCancel === false) {
-          actions.push(() => {
-            if (source._state === 'readable') {
-              return ReadableStreamCancel(source, error);
-            }
-            return promiseResolvedWith(undefined);
-          });
-        }
-        shutdownWithAction(() => waitForAllPromise(actions.map(action => action())), true, error);
+        shutdownWithAction(() => {
+          const promises = [];
+          if (preventAbort === false && dest._state === 'writable') {
+            promises.push(WritableStreamAbort(dest, error));
+          }
+          if (preventCancel === false && source._state === 'readable') {
+            promises.push(ReadableStreamCancel(source, error));
+          }
+          return waitForAllPromise(promises);
+        }, true, error);
       };
 
       if (signal.aborted === true) {
