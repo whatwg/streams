@@ -7923,12 +7923,16 @@ function makeWritableWebSocketStream(url, protocols) {
 
   return new WritableStream({
     start(controller) {
+      const { promise, resolve, reject } = Promise.withResolvers();
+      ws.onopen = resolve;
       ws.onerror = () => {
-        controller.error(new Error("The WebSocket errored!"));
+        const error = new Error("The WebSocket errored!");
+        reject(error);
+        controller.error(error);
         ws.onclose = null;
       };
       ws.onclose = () => controller.error(new Error("The server closed the connection unexpectedly!"));
-      return new Promise(resolve => ws.onopen = resolve);
+      return promise;
     },
 
     write(chunk) {
@@ -8087,13 +8091,17 @@ class WebSocketSink {
   }
 
   start(controller) {
+    const { promise, resolve, reject } = Promise.withResolvers();
+    this._ws.onopen = resolve;
     this._ws.onclose = () => controller.error(new Error("The server closed the connection unexpectedly!"));
     this._ws.addEventListener("error", () => {
-      controller.error(new Error("The WebSocket errored!"));
+      const error = new Error("The WebSocket errored!");
+      reject(error);
+      controller.error(error);
       this._ws.onclose = null;
     });
 
-    return new Promise(resolve => this._ws.onopen = resolve);
+    return promise;
   }
 
   write(chunk) {
