@@ -7103,7 +7103,7 @@ this algorithm might want to use the number of remaining bytes as a [=backpressu
   1. Perform ? [$ReadableByteStreamControllerRespond$](|stream|.[=ReadableStream/[[controller]]=],
      |pullSize|).
  1. Otherwise,
-  1. Set |view| to the result of [=ArrayBufferView/create|creating=] a {{Uint8Array}} from |pulled|
+  1. Let |view| be the result of [=ArrayBufferView/create|creating=] a {{Uint8Array}} from |pulled|
      in |stream|'s [=relevant Realm=].
   1. Perform ? [$ReadableByteStreamControllerEnqueue$](|stream|.[=ReadableStream/[[controller]]=],
      |view|).
