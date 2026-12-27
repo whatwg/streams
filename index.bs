@@ -7822,13 +7822,13 @@ const fs = require("fs").promises;
 const CHUNK_SIZE = 1024;
 
 function makeReadableFileStream(filename) {
-  const opening = fs.open(filename, "r");
+  const fileHandlePromise = fs.open(filename, "r");
   let fileHandle;
   let position = 0;
 
   return new ReadableStream({
     async start() {
-      fileHandle = await opening;
+      fileHandle = await fileHandlePromise;
     },
 
     async pull(controller) {
@@ -7845,7 +7845,7 @@ function makeReadableFileStream(filename) {
     },
 
     async cancel() {
-      return (await opening).close();
+      return (await fileHandlePromise).close();
     }
   });
 }
@@ -7865,7 +7865,7 @@ const fs = require("fs").promises;
 const DEFAULT_CHUNK_SIZE = 1024;
 
 function makeReadableByteFileStream(filename) {
-  const opening = fs.open(filename, "r");
+  const fileHandlePromise = fs.open(filename, "r");
   let fileHandle;
   let position = 0;
 
@@ -7873,7 +7873,7 @@ function makeReadableByteFileStream(filename) {
     type: "bytes",
 
     async start() {
-      fileHandle = await opening;
+      fileHandle = await fileHandlePromise;
     },
 
     async pull(controller) {
@@ -7893,7 +7893,7 @@ function makeReadableByteFileStream(filename) {
     },
 
     async cancel() {
-      return (await opening).close();
+      return (await fileHandlePromise).close();
     },
 
     autoAllocateChunkSize: DEFAULT_CHUNK_SIZE
