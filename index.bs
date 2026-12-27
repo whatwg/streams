@@ -7643,11 +7643,21 @@ function makeReadableWebSocketStream(url, protocols) {
   return new ReadableStream({
     start(controller) {
       ws.onmessage = event => controller.enqueue(event.data);
-      ws.onclose = () => controller.close();
-      ws.onerror = () => controller.error(new Error("The WebSocket errored!"));
+      ws.onclose = event => {
+        if (event.wasClean) {
+          controller.close();
+        } else {
+          controller.error(new Error("The connection was not closed cleanly"));
+        }
+      };
+      ws.onerror = () => {
+        controller.error(new Error("The WebSocket errored!"));
+        ws.onclose = null;
+      };
     },
 
     cancel() {
+      ws.onclose = null;
       ws.close();
     }
   });
@@ -8069,7 +8079,13 @@ class WebSocketSource {
 
   start(controller) {
     this._ws.onmessage = event => controller.enqueue(event.data);
-    this._onClose = () => controller.close();
+    this._onClose = event => {
+      if (event.wasClean) {
+        controller.close();
+      } else {
+        controller.error(new Error("The connection was not closed cleanly"));
+      }
+    };
     this._ws.addEventListener("close", this._onClose, { once: true });
 
     this._ws.addEventListener("error", () => {
