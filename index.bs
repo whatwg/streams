@@ -6944,9 +6944,11 @@ to grow organically as needed.
      otherwise. If this throws an exception |e|, return [=a promise rejected with=] |e|.
   1. If |result| is a {{Promise}}, then return |result|.
   1. Return [=a promise resolved with=] undefined.
- 1. Let |cancelAlgorithmWrapper| be an algorithm that runs these steps:
-  1. Let |result| be the result of running |cancelAlgorithm|, if |cancelAlgorithm| was given, or
-     null otherwise. If this throws an exception |e|, return [=a promise rejected with=] |e|.
+ 1. Let |cancelAlgorithmWrapper| be an algorithm that runs these steps given |reason| (a
+    JavaScript value):
+  1. Let |result| be the result of running |cancelAlgorithm| given |reason|, if |cancelAlgorithm|
+     was given, or null otherwise. If this throws an exception |e|, return
+     [=a promise rejected with=] |e|.
   1. If |result| is a {{Promise}}, then return |result|.
   1. Return [=a promise resolved with=] undefined.
  1. Perform ! [$InitializeReadableStream$](|stream|).
@@ -7103,7 +7105,7 @@ this algorithm might want to use the number of remaining bytes as a [=backpressu
   1. Perform ? [$ReadableByteStreamControllerRespond$](|stream|.[=ReadableStream/[[controller]]=],
      |pullSize|).
  1. Otherwise,
-  1. Set |view| to the result of [=ArrayBufferView/create|creating=] a {{Uint8Array}} from |pulled|
+  1. Let |view| be the result of [=ArrayBufferView/create|creating=] a {{Uint8Array}} from |pulled|
      in |stream|'s [=relevant Realm=].
   1. Perform ? [$ReadableByteStreamControllerEnqueue$](|stream|.[=ReadableStream/[[controller]]=],
      |view|).
@@ -7933,12 +7935,16 @@ function makeWritableWebSocketStream(url, protocols) {
 
   return new WritableStream({
     start(controller) {
+      const { promise, resolve, reject } = Promise.withResolvers();
+      ws.onopen = resolve;
       ws.onerror = () => {
-        controller.error(new Error("The WebSocket errored!"));
+        const error = new Error("The WebSocket errored!");
+        reject(error);
+        controller.error(error);
         ws.onclose = null;
       };
       ws.onclose = () => controller.error(new Error("The server closed the connection unexpectedly!"));
-      return new Promise(resolve => ws.onopen = resolve);
+      return promise;
     },
 
     write(chunk) {
@@ -8005,7 +8011,7 @@ function makeWritableFileStream(filename) {
     },
 
     write(chunk) {
-      return fileHandle.write(chunk, 0, chunk.length);
+      return fileHandle.write(chunk);
     },
 
     close() {
@@ -8042,7 +8048,7 @@ to [=producers=] that they would benefit from backing off and stopping writing, 
 
 The way in which the writable stream queues up writes is especially important in this case, since
 as stated in <a
-href="https://nodejs.org/api/fs.html#fs_filehandle_write_buffer_offset_length_position">the
+href="https://nodejs.org/api/fs.html#filehandlewritestring-position-encoding">the
 documentation for <code>fileHandle.write</code></a>, "it is unsafe to use
 <code>filehandle.write</code> multiple times on the same file without waiting for the promise." But
 we don't have to worry about that when writing the <code>makeWritableFileStream</code> function,
@@ -8062,7 +8068,7 @@ While doing so, it illustrates how you can use JavaScript classes to create reus
 sink and underlying source abstractions.
 
 <xmp highlight="js">
-function streamifyWebSocket(url, protocol) {
+function streamifyWebSocket(url, protocols) {
   const ws = new WebSocket(url, protocols);
   ws.binaryType = "arraybuffer";
 
@@ -8106,13 +8112,17 @@ class WebSocketSink {
   }
 
   start(controller) {
+    const { promise, resolve, reject } = Promise.withResolvers();
+    this._ws.onopen = resolve;
     this._ws.onclose = () => controller.error(new Error("The server closed the connection unexpectedly!"));
     this._ws.addEventListener("error", () => {
-      controller.error(new Error("The WebSocket errored!"));
+      const error = new Error("The WebSocket errored!");
+      reject(error);
+      controller.error(error);
       this._ws.onclose = null;
     });
 
-    return new Promise(resolve => this._ws.onopen = resolve);
+    return promise;
   }
 
   write(chunk) {
@@ -8292,11 +8302,9 @@ const ts = mapperTransformStream(chunk => JSON.parse(chunk));
 const writer = ts.writable.getWriter();
 const reader = ts.readable.getReader();
 
-writer.write("[1, ");
-
 // Logs a SyntaxError, twice:
+writer.write("[1, ").catch(e => console.error(e));
 reader.read().catch(e => console.error(e));
-writer.write("{}").catch(e => console.error(e));
 </xmp>
 
 <h3 id="example-identity-transform-usages">Using an identity transform stream as a primitive to
@@ -8324,8 +8332,8 @@ function promiseToReadable(promiseForReadable) {
 Here, we pipe the data to the [=writable side=] and return the [=readable side=]. If the pipe
 errors, we [=abort a writable stream|abort=] the writable side, which automatically propagates the
 error to the returned readable side. If the writable side had already been errored by
-{{ReadableStream/pipeTo()}}, then the {{WritableStream/abort()}} call will return a rejection, which
-we can safely ignore.
+{{ReadableStream/pipeTo()}}, then {{WritableStream/abort()}} returns a promise fulfilled with
+undefined.
 
 A more complex extension of this is concatenating multiple readable streams into one:
 
