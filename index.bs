@@ -7511,7 +7511,7 @@ device.
 The trickiest thing to consider when specifying duplex streams is how to handle operations like
 [=cancel a readable stream|canceling=] the readable side, or closing or [=abort a writable
 stream|aborting=] the writable side. It might make sense to leave duplex streams "half open", with
-such operations one one side not impacting the other side. Or it might be best to carry over their
+such operations on one side not impacting the other side. Or it might be best to carry over their
 effects to the other side, e.g. by specifying that your readable side's
 <var ignore>[=ReadableStream/set up/cancelAlgorithm=]</var> will [=WritableStream/close=] the
 writable side.
