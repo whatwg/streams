@@ -7941,7 +7941,6 @@ function makeWritableWebSocketStream(url, protocols) {
         const error = new Error("The WebSocket errored!");
         reject(error);
         controller.error(error);
-        ws.onclose = null;
       };
       ws.onclose = () => controller.error(new Error("The server closed the connection unexpectedly!"));
       return promise;
@@ -8119,7 +8118,6 @@ class WebSocketSink {
       const error = new Error("The WebSocket errored!");
       reject(error);
       controller.error(error);
-      this._ws.onclose = null;
     });
 
     return promise;
