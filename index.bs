@@ -627,6 +627,15 @@ enum ReadableStreamType { "bytes" };
   <p>For all streams, this is generally used to release access to the underlying resource; see for
   example [[#example-rs-push-no-backpressure]].
 
+  <p>This function can be called before {{UnderlyingSource/start|start()}} has completed, or while a
+  promise returned by {{UnderlyingSource/pull|pull()}} is still pending. If it uses a resource that
+  is acquired asynchronously by {{UnderlyingSource/start|start()}}, it needs to wait for that
+  resource itself; see for example [[#example-rs-pull]].
+
+  <p class="note">This is different from the {{UnderlyingSink/close|close()}} and
+  {{UnderlyingSink/abort|abort()}} methods of a {{WritableStream}}'s [=underlying sink=], which will
+  not be called until {{UnderlyingSink/start|start()}} has completed.
+
   <p>If the shutdown process is asynchronous, it can return a promise to signal success or failure;
   the result will be communicated via the return value of the <code>cancel()</code> method that was
   called. Throwing an exception is treated the same as returning a rejected promise.
@@ -7865,6 +7874,11 @@ function makeReadableFileStream(filename) {
   });
 }
 </xmp>
+
+Note how {{UnderlyingSource/cancel|cancel()}} waits for <code>fileHandlePromise</code>, instead of
+using <code>fileHandle</code> directly. The stream can be canceled before
+{{UnderlyingSource/start|start()}} has completed, in which case <code>fileHandle</code> would not be
+set yet.
 
 We can then create and use readable streams for files just as we could before for sockets.
 
