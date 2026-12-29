@@ -420,15 +420,17 @@ particularly important for the data structure described in [[#queue-with-sizes]]
 <div class="example" id="example-manual-read-bytes">
  The above example showed using the readable stream's [=default reader=]. If the stream is a
  [=readable byte stream=], you can also acquire a [=BYOB reader=] for it, which allows more
- precise control over buffer allocation in order to avoid copies. For example, this code reads the
+ precise control over buffer allocation in order to avoid copies. For example, this code reads up to the
  first 1024 bytes from the stream into a single memory buffer:
 
  <xmp highlight="js">
  const reader = readableStream.getReader({ mode: "byob" });
 
- let startingAB = new ArrayBuffer(1024);
- const buffer = await readInto(startingAB);
- console.log("The first 1024 bytes: ", buffer);
+ const startingAB = new ArrayBuffer(1024);
+ const bytes = await readInto(startingAB);
+ if (bytes !== undefined) {
+   console.log("Bytes read: ", bytes);
+ }
 
  async function readInto(buffer) {
    let offset = 0;
@@ -436,20 +438,24 @@ particularly important for the data structure described in [[#queue-with-sizes]]
    while (offset < buffer.byteLength) {
      const { value: view, done } =
       await reader.read(new Uint8Array(buffer, offset, buffer.byteLength - offset));
+     if (view === undefined) {
+       return undefined; // The reader was canceled.
+     }
      buffer = view.buffer;
+     offset += view.byteLength;
      if (done) {
        break;
      }
-     offset += view.byteLength;
    }
 
-   return buffer;
+   return new Uint8Array(buffer, 0, offset);
  }
  </xmp>
 
- An important thing to note here is that the final <code>buffer</code> value is different from the
- <code>startingAB</code>, but it (and all intermediate buffers) shares the same backing memory
- allocation. At each step, the buffer is <a href="#transfer-array-buffer">transferred</a> to a new
+ Unless the reader was canceled, <code>bytes</code> is a view of just the bytes read. Its
+ <code>buffer</code> is different from <code>startingAB</code>, but both buffers and all
+ intermediate buffers share the same backing memory allocation.
+ At each step, the buffer is <a href="#transfer-array-buffer">transferred</a> to a new
  {{ArrayBuffer}} object. The <code>view</code> is destructured from the return value of reading a
  new {{Uint8Array}}, with that {{ArrayBuffer}} object as its <code>buffer</code> property, the
  offset that bytes were written to as its <code>byteOffset</code> property, and the number of
@@ -457,12 +463,15 @@ particularly important for the data structure described in [[#queue-with-sizes]]
 
  Note that this example is mostly educational. For practical purposes, the
  {{ReadableStreamBYOBReaderReadOptions/min}} option of {{ReadableStreamBYOBReader/read()}}
- provides an easier and more direct way to read an exact number of bytes:
+ provides a more direct way to request a specific number of bytes. The returned view can be
+ shorter if the stream closes while the read is pending:
 
  <xmp highlight="js">
  const reader = readableStream.getReader({ mode: "byob" });
- const { value: view, done } = await reader.read(new Uint8Array(1024), { min: 1024 });
- console.log("The first 1024 bytes: ", view);
+ const { value: view } = await reader.read(new Uint8Array(1024), { min: 1024 });
+ if (view !== undefined) {
+   console.log("Bytes read: ", view);
+ }
  </xmp>
 </div>
 
