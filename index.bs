@@ -6023,7 +6023,7 @@ The following abstract operations operate on {{TransformStream}} instances at a 
 
 <h4 id="ts-default-controller-abstract-ops">Default controllers</h4>
 
-The following abstract operations support the implementaiton of the
+The following abstract operations support the implementation of the
 {{TransformStreamDefaultController}} class.
 
 <div algorithm>
