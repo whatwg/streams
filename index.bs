@@ -7930,9 +7930,10 @@ The following function returns a [=writable stream=] that wraps a {{WebSocket}} 
 sockets do not provide any way to tell when a given chunk of data has been successfully sent
 (without awkward polling of {{WebSocket/bufferedAmount}}, which we leave as an exercise to the
 reader). As such, this writable stream has no ability to communicate accurate [=backpressure=]
-signals or write success/failure to its [=producers=]. That is, the promises returned by its
+signals or write success/failure to its [=producers=]. The promises returned by its
 [=writer=]'s {{WritableStreamDefaultWriter/write()}} method and
-{{WritableStreamDefaultWriter/ready}} getter will always fulfill immediately.
+{{WritableStreamDefaultWriter/ready}} getter can remain pending while the connection is opening.
+They do not wait for the data to be transmitted.
 
 <xmp highlight="js">
 function makeWritableWebSocketStream(url, protocols) {
