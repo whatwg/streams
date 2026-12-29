@@ -8037,8 +8037,8 @@ We can then use this function to create a writable stream for a file, and write 
 const fileStream = makeWritableFileStream("/example/path/on/fs.txt");
 const writer = fileStream.getWriter();
 
-writer.write("To stream, or not to stream\n");
-writer.write("That is the question\n");
+writer.write("To stream, or not to stream\n").catch(() => {});
+writer.write("That is the question\n").catch(() => {});
 
 writer.close()
   .then(() => console.log("chunks written and stream closed successfully!"))
