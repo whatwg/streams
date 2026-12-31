@@ -7748,7 +7748,7 @@ from it for some time, a backpressure signal will be sent to the socket.
 <h3 id="example-rbs-push">A readable byte stream with an underlying push source (no backpressure
 support)</h3>
 
-The following function returns [=readable byte streams=] that wraps a hypothetical UDP socket API,
+The following function returns a [=readable byte stream=] that wraps a hypothetical UDP socket API,
 including a promise-returning <code>select2()</code> method that is meant to be evocative of the
 POSIX select(2) system call.
 
