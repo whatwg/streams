@@ -4887,7 +4887,7 @@ of controller is present. This is a bit theoretical for now, given that only
 
 The rest of this section concerns abstract operations that go in the other direction: they are used
 by the controller implementation to affect its associated {{WritableStream}} object. This
-translates internal state changes of the controllerinto developer-facing results visible through
+translates internal state changes of the controller into developer-facing results visible through
 the {{WritableStream}}'s public API.
 
 <div algorithm>
