@@ -4426,7 +4426,7 @@ following table:
    {{WritableStreamDefaultWriter/ready}} getter
   <tr>
    <td><dfn>\[[stream]]</dfn>
-   <td class="non-normative">A {{WritableStream}} instance that owns this reader
+   <td class="non-normative">A {{WritableStream}} instance that owns this writer
 </table>
 
 <h4 id="default-writer-prototype">Constructor, methods, and properties</h4>
@@ -4465,12 +4465,12 @@ following table:
 
  <dt><code>await <var ignore>writer</var>.{{WritableStreamDefaultWriter/abort(reason)|abort}}([ <var ignore>reason</var> ])</code>
  <dd>
-  <p>If the reader is [=active writer|active=], behaves the same as
+  <p>If the writer is [=active writer|active=], behaves the same as
   <code>|stream|.{{WritableStream/abort(reason)|abort}}(<var ignore>reason</var>)</code>.
 
  <dt><code>await <var ignore>writer</var>.{{WritableStreamDefaultWriter/close()|close}}()</code>
  <dd>
-  <p>If the reader is [=active writer|active=], behaves the same as
+  <p>If the writer is [=active writer|active=], behaves the same as
   <code>|stream|.{{WritableStream/close()|close}}()</code>.
 
  <dt><code><var ignore>writer</var>.{{WritableStreamDefaultWriter/releaseLock()|releaseLock}}()</code>
