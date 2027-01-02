@@ -7933,7 +7933,8 @@ reader). As such, this writable stream has no ability to communicate accurate [=
 signals or write success/failure to its [=producers=]. The promises returned by its
 [=writer=]'s {{WritableStreamDefaultWriter/write()}} method and
 {{WritableStreamDefaultWriter/ready}} getter can remain pending while the connection is opening.
-They do not wait for the data to be transmitted.
+Once the connection is open, they fulfill immediately without waiting for the data to be
+transmitted.
 
 <xmp highlight="js">
 function makeWritableWebSocketStream(url, protocols) {
