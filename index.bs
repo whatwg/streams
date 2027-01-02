@@ -4245,7 +4245,7 @@ as seen for example in [[#example-ws-no-backpressure]].
 <h4 id="ws-prototype">Constructor, methods, and properties</h4>
 
 <dl class="domintro non-normative">
- <dt><code><var ignore>stream</var> = new {{WritableStream/constructor(underlyingSink, strategy)|WritableStream}}(<var ignore>underlyingSink</var>[, <var ignore>strategy</var>)</code>
+ <dt><code><var ignore>stream</var> = new {{WritableStream/constructor(underlyingSink, strategy)|WritableStream}}(<var ignore>underlyingSink</var>[, <var ignore>strategy</var>])</code>
   <dd>
    <p>Creates a new {{WritableStream}} wrapping the provided [=underlying sink=]. See
    [[#underlying-sink-api]] for more details on the <var ignore>underlyingSink</var> argument.
