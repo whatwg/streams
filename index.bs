@@ -420,11 +420,16 @@ particularly important for the data structure described in [[#queue-with-sizes]]
 <div class="example" id="example-manual-read-bytes">
  The above example showed using the readable stream's [=default reader=]. If the stream is a
  [=readable byte stream=], you can also acquire a [=BYOB reader=] for it, which allows more
- precise control over buffer allocation in order to avoid copies. For example, this code reads up to the
- first 1024 bytes from the stream into a single memory buffer:
+ precise control over buffer allocation in order to avoid copies. For example, this code reads
+ up to the first 1024 bytes from the stream into a single memory buffer:
 
  <xmp highlight="js">
  const reader = readableStream.getReader({ mode: "byob" });
+
+ const abortController = new AbortController();
+ abortController.signal.addEventListener("abort", () => {
+   reader.cancel().catch(() => {});
+ }, { once: true });
 
  const startingAB = new ArrayBuffer(1024);
  const bytes = await readInto(startingAB);
@@ -464,7 +469,7 @@ particularly important for the data structure described in [[#queue-with-sizes]]
  Note that this example is mostly educational. For practical purposes, the
  {{ReadableStreamBYOBReaderReadOptions/min}} option of {{ReadableStreamBYOBReader/read()}}
  provides a more direct way to request a specific number of bytes. The returned view can be
- shorter if the stream closes while the read is pending:
+ shorter if the stream closes before that many bytes are available:
 
  <xmp highlight="js">
  const reader = readableStream.getReader({ mode: "byob" });
