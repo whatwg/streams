@@ -1382,7 +1382,7 @@ value: newViewOnSameMemory, done: true }</code> for closed streams. If the strea
 
  <dt><code>await <var ignore>reader</var>.{{ReadableStreamGenericReader/cancel(reason)|cancel}}([ <var ignore>reason</var> ])</code>
  <dd>
-  <p>If the reader is [=active reader|active=], behaves the same
+  <p>If the reader is [=active reader|active=], behaves the same as
   <code>|stream|.{{ReadableStream/cancel(reason)|cancel}}(<var ignore>reason</var>)</code>.
 
  <dt><code>{ <var ignore>value</var>, <var ignore>done</var> } = await <var ignore>reader</var>.{{ReadableStreamBYOBReader/read()|read}}(<var ignore>view</var>[, { {{ReadableStreamBYOBReaderReadOptions/min}} }])</code>
