@@ -5660,7 +5660,8 @@ callback TransformerCancelCallback = Promise<undefined> (any reason);
 
    <p>If the flushing process is asynchronous, the function can return a promise to signal success
    or failure; the result will be communicated to the caller of
-   {{WritableStreamDefaultWriter/write()|stream.writable.write()}}. Additionally, a rejected
+   {{WritableStreamDefaultWriter/close()|writer.close()}} or
+   {{WritableStream/close()|stream.writable.close()}}. Additionally, a rejected
    promise will error both the readable and writable sides of the stream. Throwing an exception is
    treated the same as returning a rejected promise.
 
